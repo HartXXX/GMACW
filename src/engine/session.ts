@@ -10,7 +10,7 @@ import * as t from "../rules/tables";
 import * as tm from "../rules/tm";
 import { d10, other, pick, SIDE_NAME, SIDES, type Die, type Hex, type MapId, type Side } from "../rules/types";
 
-export type Options = { setup: "free" | "history"; objectives: "turn" | "end" };
+export type Options = { setup: "free" | "history"; /** "turn" only in games begun before the owner's ruling of 2026-12-30. */ objectives: "turn" | "end" };
 export type Entry = { text: string; side?: Side; /** Only this side may read it. */ only?: Side; head?: boolean };
 export type Phase = "setup" | "moment" | "pool" | "bid" | "march" | "battles" | "battle" | "retreat" | "over";
 export type Area = { ids: string[]; done: boolean };
@@ -97,7 +97,7 @@ export type Command = { name: string; args?: Record<string, unknown> };
 export type Outcome = { state: State; error?: string; rolled: boolean };
 
 const two = <T,>(make: (side: Side) => T): Record<Side, T> => ({ usa: make("usa"), csa: make("csa") });
-export const DEFAULTS: Options = { setup: "free", objectives: "turn" };
+export const DEFAULTS: Options = { setup: "free", objectives: "end" };
 
 /** A new game. `order` shuffles the markers' names, so that nothing in them tells a brigade from a distraction. */
 export function newGame(options: Partial<Options> = {}, order: () => number = () => 0): State {
@@ -332,7 +332,7 @@ class Run {
     this.reveal();
     this.startTurn();
   }
-  /** WC 6.0. Only real brigades hold or contest an objective (reading 3). */
+  /** WC 6.0: scored once, after Turn 4 (the owner's ruling, reading 3). Only real brigades hold or contest an objective (reading 33). */
   objectives() {
     const real = this.s.markers.filter((m) => m.unit && m.at);
     const held = (hexes: Hex[]) => real.some((m) => m.side === "usa" && hexes.includes(m.at!)) && !real.some((m) => m.side === "csa" && hexes.some((h) => distance(h, m.at!) <= 2));

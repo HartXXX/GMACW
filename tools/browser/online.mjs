@@ -8,7 +8,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const SITE = process.env.SITE ?? "http://localhost:8788", SEED = Number(process.env.SEED ?? 3), LIMIT = Number(process.env.SECONDS ?? 60) * 1000, SHOTS = process.env.SHOTS;
 const call = async (who, path, body) => (await fetch(SITE + "/members/api/games" + path, { method: "POST", headers: { "content-type": "application/json", "x-dev-email": who }, body: JSON.stringify(body) })).json();
 const A = "alice@example.com", B = "bob@example.com", C = "carol@example.com";
-const { id, page: address, error } = await call(A, "", { kind: "gmacw", side: "usa", variant: process.env.FREE ? "free" : "history", options: ["end"], invite: B });
+const { id, page: address, error } = await call(A, "", { kind: "gmacw", side: "usa", variant: process.env.FREE ? "free" : "history", invite: B });
 if (!id) throw new Error(error);
 await call(B, `/${id}/join`, {});
 const browser = await chromium.launch();

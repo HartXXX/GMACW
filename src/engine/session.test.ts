@@ -148,13 +148,17 @@ describe("the end of a turn (WC 4.2, 6.0)", () => {
     change(s);
     return ok(s, "csa", "decline", {}, die);
   };
-  it("Bloody Hill scores 4 and the Center 7 while no Confederate brigade is within 2 hexes", () => {
-    const hold = (near: string | null) => ended((s) => {
+  it("after Turn 4 alone, Bloody Hill scores 4 and the Center 7 while no Confederate brigade is within 2 hexes (WC 6.0, reading 3)", () => {
+    const hold = (turn: number, near: string | null, objectives: "turn" | "end" = "end") => ended((s) => {
       const u = s.markers.find((m) => m.unit === "1B")!, v = s.markers.find((m) => m.unit === "3B")!, c = s.markers.find((m) => m.unit === "MCB")!;
-      s.markers = [u, v, c]; u.at = "17,6"; v.at = "13,9"; c.at = near ?? "0,0";
+      s.markers = [u, v, c]; u.at = "17,6"; v.at = "13,9"; c.at = near ?? "0,0"; s.turn = turn; s.options.objectives = objectives;
     }, seeded(5));
-    expect(hold(null).vp.usa).toBe(11);
-    expect(hold("15,6").vp.usa).toBe(7);
+    expect(started().options.objectives).toBe("end");
+    expect(hold(4, null).vp).toEqual({ usa: 11, csa: 2 });
+    expect(hold(4, "15,6").vp.usa).toBe(7);
+    for (const turn of [1, 2, 3]) expect(hold(turn, null).vp.usa).toBe(0);
+    // A game begun under the old reading goes on with it.
+    expect(hold(1, null, "turn").vp.usa).toBe(11);
   });
   it("Sigel's brigade breaks on a 6 or more at the end of Turn 2, and loses half its companies", () => {
     const s = ended((x) => { x.turn = 2; }, (() => { const first = rolls(6), then = seeded(7); let n = 0; return () => (n++ < 2 ? first() : then()); })());
