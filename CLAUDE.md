@@ -23,7 +23,8 @@ starting. Where it and this file disagree, it wins. The game is served from `pub
 | `src/Table.tsx`, `Board.tsx`, `App.tsx`, `OnlineGame.tsx` | The page, the map, one screen, one seat online |
 | `src/data/maps.json` | Terrain, roads and the battle grid; made by `vendor/build_maps.py` from the module's pictures and the hand tables beside it |
 | `docs/readings.md` | Where the rules are silent or disagree, what the game does, and a suggested fix. **The owner's list: keep it current** |
-| `tools/art.py` | Makes `public/art/` (git-ignored) from the VASSAL module |
+| `tools/maps.py` | The maps in `public/art/` (git-ignored) from the VASSAL module: one paper shade, no lines between sheets, quieter labels |
+| `tools/layers.py`, `counters.mjs` | The soldiers, flags and typeface out of the owner's Canva designs (exported as PowerPoint), and every counter, seal and brigade marker drawn from them |
 | `tools/browser/battle.mjs`, `online.mjs` | Whole games by pressing what the page offers: at one screen, or two members and a watcher on a local copy of the site |
 | `tools/probes/site.probe.test.ts` | Whole games through the site's API, with nothing hidden in the wrong view |
 
@@ -31,7 +32,9 @@ starting. Where it and this file disagree, it wins. The game is served from `pub
 
 ```bash
 npm install
-python3 -I tools/art.py <module>/images <folder of force markers>   # the pictures; the page needs them
+python3 -I tools/maps.py <module>/images     # the maps; the page needs them
+python3 -I tools/layers.py <Union template.pptx> <McCulloch template.pptx> <markers.pptx> <folder>
+node tools/counters.mjs <folder>             # every counter, and the typeface
 npx vite --port 5199 --strictPort            # the game at one screen
 npx vitest run                               # all tests, whole random games included
 npx tsc --noEmit -p .                        # types
@@ -53,5 +56,7 @@ of the site with `tools/browser/online.mjs` and the site probe, then the site's 
 - **Dice are inputs**: the caller passes a six-sided `die`; `d10` and `pick` in `types.ts` make even D10s and draws of it.
 - **Nothing hidden leaves the server**: a new secret in the state is covered in `shownTo`, and a command that shows one sets
   `rolled`, so it is not taken back.
+- **The page is the map's paper and inks** (owner, 2026-12-30: "I need to match w/ the map"): a new color comes from the palette at
+  the top of `src/app.css`, headings are in the counters' typeface, and a counter carries one figure, one number, one line.
 - **All choices are in the side panel**, nothing opens over the map. The smallest screen is an iPad (744 × 1133).
 - **Do not edit generated data by hand.** Change the generator or its tables in `vendor/`.
