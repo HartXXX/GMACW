@@ -1,18 +1,24 @@
-/* The look of Thunder on the Mississippi, in this game's colors. Layout: the map takes everything the panel does not. Tablet upright: map above, panel below in two columns. */
+/* The page is the map's paper and inks. Layout: the map takes everything the panel does not. Tablet upright: map above, panel below in two columns. */
+@font-face {
+  font-family: Press;
+  src: url("/art/press.ttf");
+  font-display: swap;
+}
 :root {
-  --paper: #eceadf;
-  --leaf: #f8f7f1;
-  --ink: #1f2421;
-  --soft: #5a625c;
-  --line: #c3c4b6;
-  --field: #2b2f36;
-  --union: #23508a;
-  --confederate: #7c2f2a;
-  --go: #2c6b3a;
-  --fight: #9c2a20;
-  --amber: #b86a00;
-  --gold: #e0b43c;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --paper: #e6dac0;
+  --leaf: #f1e8d3;
+  --ink: #2a1d12;
+  --soft: #655239;
+  --line: #b9a582;
+  --edge: #8d7654;
+  --field: #33251a;
+  --union: #31557f;
+  --confederate: #8a3527;
+  --go: #4f6136;
+  --fight: #94301f;
+  --amber: #a5651b;
+  --gold: #d9a93a;
+  --serif: Press, Georgia, serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * {
@@ -43,13 +49,14 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
+  font-weight: 400;
   line-height: 1.2;
 }
 button {
   min-height: 40px;
   padding: 6px 13px;
-  border: 1px solid #8f978d;
-  border-radius: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
   background: var(--leaf);
   color: var(--ink);
   font: inherit;
@@ -57,7 +64,7 @@ button {
   touch-action: manipulation;
 }
 button:hover:not(:disabled) {
-  background: #fff;
+  background: #faf4e4;
 }
 button:focus-visible {
   outline: 3px solid var(--gold);
@@ -78,7 +85,7 @@ button.main {
   font-weight: 600;
 }
 button.main:hover:not(:disabled) {
-  background: #24592f;
+  background: #3f4e2a;
 }
 button.fight {
   border-color: var(--fight);
@@ -89,7 +96,7 @@ button.main.fight {
   color: #fff;
 }
 button.main.fight:hover:not(:disabled) {
-  background: #7f2018;
+  background: #7a2517;
 }
 button.quiet {
   align-self: start;
@@ -113,7 +120,8 @@ button.quiet {
   gap: 18px;
   padding: 5px 12px;
   background: var(--field);
-  color: #f2f1e6;
+  border-bottom: 3px double var(--line);
+  color: #f1e8d3;
 }
 .topbar h1 {
   font-size: 20px;
@@ -177,7 +185,7 @@ button.quiet {
   position: relative;
   min-width: 0;
   min-height: 0;
-  background: #a9abb0;
+  background: #4a3a2b;
 }
 .map-frame {
   position: absolute;
@@ -213,23 +221,23 @@ button.quiet {
   stroke-linejoin: round;
 }
 .hex-mark.move {
-  fill: rgb(30 160 70 / 0.36);
-  stroke: #0f5c27;
+  fill: rgb(88 108 52 / 0.34);
+  stroke: #3f5222;
   stroke-width: 6;
 }
 .hex-mark.attack {
-  fill: rgb(220 40 30 / 0.36);
-  stroke: #8f150c;
+  fill: rgb(150 45 30 / 0.36);
+  stroke: #6e1c10;
   stroke-width: 7;
 }
 .hex-mark.far {
-  fill: rgb(245 160 20 / 0.42);
-  stroke: #8a4e00;
+  fill: rgb(190 125 35 / 0.38);
+  stroke: #7a4a10;
   stroke-width: 6;
 }
 .hex-mark.area {
-  fill: rgb(255 255 255 / 0.22);
-  stroke: rgb(255 255 255 / 0.5);
+  fill: rgb(255 246 222 / 0.16);
+  stroke: rgb(70 48 28 / 0.34);
   stroke-width: 3;
 }
 .hex-mark.choice {
@@ -257,30 +265,32 @@ button.quiet {
   width: 128px;
   left: -64px;
   top: -56px;
-  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 3px 3px rgb(40 24 10 / 0.55));
 }
 .piece.company img {
   width: 86px;
   height: 86px;
   left: -43px;
   top: -43px;
-  border-radius: 3px;
-  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.55), 2px 3px 5px rgb(0 0 0 / 0.5);
+  box-shadow: 2px 3px 4px rgb(40 24 10 / 0.55);
 }
 .piece.company.lit img {
-  box-shadow: 0 0 0 7px #ffe26e, 2px 3px 5px rgb(0 0 0 / 0.5);
+  box-shadow: 0 0 0 7px var(--gold), 2px 3px 5px rgb(40 24 10 / 0.5);
 }
 .piece.officer img {
-  width: 44px;
-  height: 44px;
-  left: -22px;
-  top: -22px;
-  border-radius: 3px;
-  box-shadow: 0 0 0 2px #f3c733, 1px 2px 4px rgb(0 0 0 / 0.6);
+  width: 46px;
+  height: 46px;
+  left: -23px;
+  top: -23px;
+  filter: drop-shadow(1px 2px 2px rgb(40 24 10 / 0.55));
+}
+.piece.officer {
+  z-index: 1;
 }
 .piece .need,
 .piece .state {
   position: absolute;
+  z-index: 2;
   border-radius: 1em;
   font-size: clamp(18px, calc(11.5px / var(--z)), 30px);
   line-height: 1.3;
@@ -290,17 +300,21 @@ button.quiet {
   left: -52px;
   top: -52px;
   min-width: 1.35em;
-  background: #fff;
-  color: #14181a;
+  background: var(--leaf);
+  color: var(--ink);
   text-align: center;
-  box-shadow: 0 0 0 2px #14181a;
+  box-shadow: 0 0 0 2px #2f2116;
+}
+.piece.csa .need {
+  right: -52px;
+  left: auto;
 }
 .piece .need.low {
-  background: #f6c9c1;
+  background: #e9b3a0;
 }
 .piece .state {
   left: 0;
-  top: 26px;
+  top: 32px;
   padding: 0 0.5em;
   transform: translateX(-50%);
   background: var(--fight);
@@ -315,7 +329,7 @@ button.quiet {
   top: -52px;
   min-width: 1.4em;
   padding: 0;
-  background: #2b2f36;
+  background: var(--field);
   text-align: center;
 }
 .zoom {
@@ -344,7 +358,7 @@ button.quiet {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border-left: 1px solid #8f978d;
+  border-left: 1px solid var(--edge);
 }
 .orders {
   display: flex;
@@ -402,7 +416,7 @@ button.quiet {
 .error {
   padding: 7px 10px;
   border: 1px solid var(--fight);
-  background: #fbe6e2;
+  background: #f0d3c2;
 }
 .card {
   display: flex;
@@ -426,7 +440,7 @@ button.quiet {
 }
 .card.pick[aria-checked="true"] {
   border-color: var(--go);
-  background: #e6f1e3;
+  background: #e0e0bd;
 }
 .card.pick {
   cursor: pointer;
@@ -464,7 +478,7 @@ button.quiet {
 }
 .chip[aria-checked="true"] {
   border-color: var(--go);
-  background: #d3e8d0;
+  background: #cdd3a2;
 }
 .chip[aria-checked="false"] {
   border-style: dashed;
@@ -482,7 +496,7 @@ details summary {
 }
 .focus {
   padding: 2px 10px;
-  border: 1px dashed #8f978d;
+  border: 1px dashed var(--edge);
   border-radius: 5px;
 }
 .focus p {
@@ -500,7 +514,7 @@ table {
   text-align: right;
 }
 .sum .total td {
-  border-top: 1px solid #8f978d;
+  border-top: 1px solid var(--edge);
   font-weight: 700;
 }
 
@@ -517,7 +531,7 @@ table {
   display: flex;
   flex: none;
   border-block: 1px solid var(--line);
-  background: #dcdccf;
+  background: #d6c6a4;
 }
 .lower nav button {
   flex: 1;
@@ -526,6 +540,9 @@ table {
   border-radius: 0;
   background: none;
   white-space: nowrap;
+}
+.lower nav button {
+  font-family: var(--serif);
 }
 .lower nav button[aria-selected="true"] {
   background: var(--leaf);
@@ -582,7 +599,7 @@ table {
   border-left-color: var(--confederate);
 }
 .log li.new {
-  background: #f6edcf;
+  background: #f3dfa6;
 }
 .log li.head {
   font-family: var(--serif);
@@ -590,7 +607,7 @@ table {
   font-weight: 700;
 }
 .log li.failed {
-  color: #7f2018;
+  color: #7a2517;
 }
 .log li.secret {
   font-style: italic;
@@ -639,9 +656,9 @@ div.chat {
   flex: 1;
   min-width: 0;
   padding: 6px 8px;
-  border: 1px solid #8f978d;
+  border: 1px solid var(--edge);
   border-radius: 5px;
-  background: #fff;
+  background: #faf4e4;
   color: var(--ink);
   /* Smaller text makes an iPad zoom the page when the box is tapped. */
   font: 16px/1.3 var(--sans);
@@ -675,14 +692,14 @@ div.chat {
   }
   .panel {
     flex-direction: row;
-    border-top: 1px solid #8f978d;
+    border-top: 1px solid var(--edge);
     border-left: 0;
   }
   .orders {
     flex: 1.15 1 0;
     min-width: 0;
     max-height: none;
-    border-right: 1px solid #8f978d;
+    border-right: 1px solid var(--edge);
   }
   .lower {
     min-width: 0;

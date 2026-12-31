@@ -157,7 +157,9 @@ export function Board({ map, pieces, marks, selected, focus, onHex }: Props) {
               const [x, y] = center(p.hex);
               const n = officers.get(p.hex) ?? 0;
               if (p.kind === "officer") officers.set(p.hex, n + 1);
-              const shift = p.kind === "officer" ? { left: x + 22 - n * 14, top: y + 18 - n * 10 } : { left: x, top: y };
+// An officer's seal sits on the corner of the company it is with, over the figure and clear of the number.
+              const along = p.kind === "officer" && pieces.some((q) => q.kind === "company" && q.hex === p.hex);
+              const shift = { left: x + (along ? (p.side === "usa" ? 34 : -34) : 0), top: y + (along ? -30 : 0) + (p.kind === "officer" ? n * 24 : 0) };
               return (
                 <div key={p.id} className={`piece ${p.kind} ${p.side}${p.lit ? " lit" : ""}${p.faded ? " faded" : ""}`} data-id={p.id} data-hex={p.hex} title={p.title} style={shift}>
                   <img src={`art/${p.art}.webp`} alt={p.title} draggable={false} />

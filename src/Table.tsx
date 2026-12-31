@@ -52,7 +52,7 @@ function pieces(s: State, view: ReturnType<typeof useStep>): Piece[] {
     const need = b.round && f.at ? tm.total(tm.morale(b, co, w)) : undefined;
     return { id: co, hex: at(co)!, kind: "company", art: co, side: tm.sideOf(co), title: coName(co), need: f.rally ? undefined : need, lit: view.lit.includes(co), tags: [...(f.rally ? ["Rallying"] : []), ...(f.quick ? ["Winded"] : [])] };
   });
-  for (const [id, o] of Object.entries(b.ofs)) if (o.at) out.push({ id, hex: o.at, kind: "officer", art: o.wounded ? `${id}.W` : id, side: officerById.get(id)!.side, title: `${ofName(id)}, ${o.wounded ? "wounded" : `command ${officerById.get(id)!.rating}`}` });
+  for (const [id, o] of Object.entries(b.ofs)) if (o.at) out.push({ id, hex: o.at, kind: "officer", art: `seal-${officerById.get(id)!.side}-${o.wounded ? "w" : officerById.get(id)!.rating}`, side: officerById.get(id)!.side, title: `${ofName(id)}, ${o.wounded ? "wounded" : `command ${officerById.get(id)!.rating}`}` });
   return out;
 }
 
