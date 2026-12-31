@@ -24,7 +24,8 @@ starting. Where it and this file disagree, it wins. The game is served from `pub
 | `src/data/maps.json` | Terrain, roads and the battle grid; made by `vendor/build_maps.py` from the module's pictures and the hand tables beside it |
 | `docs/readings.md` | Where the rules are silent or disagree, what the game does, and a suggested fix. **The owner's list: keep it current** |
 | `tools/art.py` | Makes `public/art/` (git-ignored) from the VASSAL module |
-| `tools/browser/battle.mjs` | Plays whole games by pressing what the page offers |
+| `tools/browser/battle.mjs`, `online.mjs` | Whole games by pressing what the page offers: at one screen, or two members and a watcher on a local copy of the site |
+| `tools/probes/site.probe.test.ts` | Whole games through the site's API, with nothing hidden in the wrong view |
 
 ## Commands
 
@@ -37,6 +38,12 @@ npx tsc --noEmit -p .                        # types
 SEED=3 TABLET=1 node tools/browser/battle.mjs   # a game in the browser (the page must be running)
 npm run build && npm run build:engine        # dist/ and dist-engine/gmacw.js, for the site
 ```
+
+## Release to the site
+
+On merged `main`: `npm run build` and `npm run build:engine`; in a worktree of inmygoop replace `public/members/gmacw/` with
+`dist/` (the pictures in `art/` with it) and copy `dist-engine/gmacw.js` to `lib/games/gmacw/engine.js`. Check on a local copy
+of the site with `tools/browser/online.mjs` and the site probe, then the site's own steps (working agreement).
 
 ## Standing rules
 
