@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-engine
+*.local
+.DS_Store
+__pycache__
+# The publisher's art is not kept here: tools/art.py makes it from the module.
+public/art
