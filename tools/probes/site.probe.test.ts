@@ -22,17 +22,17 @@ function sealed({ view }: Answer, side: Side) {
   if (s.battle) expect(s.battle.focus[side]).toBe(null);
   expect(s.log.every((l) => s.phase === "over" || l.only !== side)).toBe(true);
 }
-const games = [1, 2, 3].map((seed) => ({ seed, variant: seed === 2 ? "history" : "free", options: seed === 3 ? ["end"] : [] }));
-it.runIf(process.env.PROBES).concurrent.each(games)("game $seed", async ({ seed, variant, options }) => {
+const games = [1, 2, 3].map((seed) => ({ seed, variant: seed === 2 ? "history" : "free" }));
+it.runIf(process.env.PROBES).concurrent.each(games)("game $seed", async ({ seed, variant }) => {
   const die = seeded(seed);
   expect((await call(WHO.usa, "", { kind: "gmacw", side: "usa", opponent: "computer" })).status).toBe(400);
-  const { id, error } = await call(WHO.usa, "", { kind: "gmacw", side: "usa", variant, options, invite: WHO.csa });
+  const { id, error } = await call(WHO.usa, "", { kind: "gmacw", side: "usa", variant, invite: WHO.csa });
   expect(error).toBeUndefined();
   await call(WHO.csa, `/${id}/join`, {});
   const see = (who: string) => call(who, `/${id}`);
   const send = (side: Side, at: Answer, command: { name: string; args?: unknown }) => call(WHO[side], `/${id}/move`, { v: at.meta.version, k: at.view.key, cmd: { name: command.name, args: command.args ?? {} } });
   let [a, b] = [await see(WHO.usa), await see(WHO.csa)];
-  expect(a.view.state.options).toEqual({ setup: variant, objectives: options.length ? "end" : "turn" });
+  expect(a.view.state.options).toEqual({ setup: variant, objectives: "end" });
   expect((await send("usa", a, { name: "__proto__" })).error).toBeTruthy();
   expect((await send("usa", a, { name: "march", args: { marker: "x", to: "1,1" } })).error).toBeTruthy();
   expect((await call(WATCHER, `/${id}/move`, { v: a.meta.version, cmd: { name: "ready", args: {} } })).status).toBe(403);

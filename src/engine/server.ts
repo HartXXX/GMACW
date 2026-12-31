@@ -14,12 +14,11 @@ declare const __BUILD__: string | undefined;
 /** Which build of the rules the server runs. */
 export const BUILD: string = typeof __BUILD__ === "string" ? __BUILD__ : "";
 
-/** The starts the games room offers, and the optional rule beside them. */
+/** The starts the games room offers. */
 export const STARTS: { id: Options["setup"]; title: string; blurb: string }[] = [
   { id: "free", title: "Wilson's Creek", blurb: "Each player places their own brigades and distractions in their set-up area." },
   { id: "history", title: "Wilson's Creek, historical set-up", blurb: "Every brigade starts where it stood at dawn on August 10, 1861." },
 ];
-export const OPTION_RULES = [{ id: "end", title: "Score the ground once", blurb: "Bloody Hill and the Center score after the last turn only, in place of after every turn." }];
 
 export type Stored = { v: 1; state: State; /** How long the log was at each side's last command. */ seen: Record<Side, number> };
 

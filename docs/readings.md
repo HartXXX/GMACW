@@ -10,7 +10,7 @@ the game plays the most.
 | --- | --- | --- | --- | --- |
 | 1 | WC 6.0 | The Center's hexes read "\*XXXX", and Bloody Hill's have no numbers | 1108 and 1208, and 1605 and 1705, from the April book | Print the four numbers |
 | 2 | SR 3.6, counters | Command Range and Command Influence are two values; an officer's counter prints one | One number serves as both | Say so, or print both |
-| 3 | WC 6.0 | **Objectives score "at Turn end": every turn, or once?** The Center alone is worth 28 VP over four turns, against a winning margin of 5 | Every turn; "Score the ground once" at the start of a game changes it to after Turn 4 | Score once, or lower the Center to 2 a turn |
+| 3 | WC 6.0 | **Objectives score "at Turn end": every turn, or once?** The Center alone is worth 28 VP over four turns, against a winning margin of 5 | Once, after Turn 4 (**settled** by the owner, December 30, 2026) | Print "at the end of Turn 4" |
 | 4 | SR 3.15 | "The loser" of a battle retreats, and nothing says who lost | The side that missed its Battle Focus when the other made it; else the side with the smaller share of its companies standing; else the attacker | Add that sentence |
 | 5 | SR 3.3(a) | The Battle Rules Grid that picks the tactical map is named and not printed | Hexes within 3 of Bloody Hill use Bloody Hill, within 1 of Wilson's Creek use Wilson's Creek, slopes elsewhere use Rugged, the rest the Clearing. The map most of the battle's hexes call for is used (`vendor/build_maps.py`) | Print the grid |
 | 6 | SR 3.4 | Who acts first in a round | Both roll before every activation, the first included | Say so |

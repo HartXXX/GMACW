@@ -4,7 +4,7 @@
  */
 import { useEffect, useState } from "react";
 import { gameFromUrl } from "./api";
-import { OPTION_RULES, shownTo, STARTS } from "./engine/server";
+import { shownTo, STARTS } from "./engine/server";
 import { DEFAULTS, newGame, runCommand, waitingFor, type Options, type State } from "./engine/session";
 import { OnlineGame } from "./OnlineGame";
 import { other, SIDE_NAME, type Side } from "./rules/types";
@@ -41,11 +41,6 @@ function NewGame({ start, keep }: { start: (options: Partial<Options>) => void; 
       {keep && <p>The game on this screen will be lost.</p>}
       {STARTS.map((x) => (
         <button key={x.id} className="card pick" role="radio" aria-checked={options.setup === x.id} onClick={() => setOptions({ ...options, setup: x.id })}>
-          <span className="who"><b>{x.title}</b><span className="note">{x.blurb}</span></span>
-        </button>
-      ))}
-      {OPTION_RULES.map((x) => (
-        <button key={x.id} className="card pick" role="checkbox" aria-checked={options.objectives === "end"} onClick={() => setOptions({ ...options, objectives: options.objectives === "end" ? "turn" : "end" })}>
           <span className="who"><b>{x.title}</b><span className="note">{x.blurb}</span></span>
         </button>
       ))}
