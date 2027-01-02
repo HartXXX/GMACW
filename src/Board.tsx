@@ -4,6 +4,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { center, distance, key } from "./rules/hex";
+import maps from "./data/maps.json";
 import type { Hex, MapId, Side } from "./rules/types";
 
 export type Mark = { hex: Hex; kind: "move" | "far" | "attack" | "choice" | "area" };
@@ -24,9 +25,33 @@ export const SIZE: Record<"om" | "tm", { width: number; height: number }> = { om
 const MIN = 0.18;
 const MAX = 1.4;
 const clamp = (v: number) => Math.min(MAX, Math.max(MIN, v));
+const CORNERS = [[73.3, 0], [36.7, 55], [-36.7, 55], [-73.3, 0], [-36.7, -55], [36.7, -55]];
+/** The hex lines of each map, every side once: the module's pictures have none, as VASSAL draws them on top. */
+const GRID = (() => {
+  const made = new Map<string, { lines: string; numbers: { x: number; y: number; text: string }[] }>();
+  return (map: "om" | MapId) => {
+    const had = made.get(map);
+    if (had) return had;
+    const sides = new Map<string, string>();
+    const numbers: { x: number; y: number; text: string }[] = [];
+    const columns = map === "om" ? maps.om.grid : maps.tm[map];
+    columns.forEach((column, c) => [...column].forEach((_, row) => {
+      const [x, y] = center(key(c, row));
+      CORNERS.forEach(([a, b], i) => {
+        const [d, e] = CORNERS[(i + 1) % 6];
+        sides.set(`${Math.round((2 * x + a + d) / 8)},${Math.round((2 * y + b + e) / 8)}`, `M${(x + a).toFixed(1)},${y + b}L${(x + d).toFixed(1)},${y + e}`);
+      });
+      // The Battle Book names hexes of the operational map by these numbers: 1605 is Bloody Hill.
+      if (map === "om" && c > 0 && row > 0) numbers.push({ x, y: y - 41, text: `${String(c - 1).padStart(2, "0")}${String(row - 1).padStart(2, "0")}` });
+    }));
+    const grid = { lines: [...sides.values()].join(""), numbers };
+    made.set(map, grid);
+    return grid;
+  };
+})();
 const corners = (h: Hex): string => {
   const [x, y] = center(h);
-  return [[73.3, 0], [36.7, 55], [-36.7, 55], [-73.3, 0], [-36.7, -55], [36.7, -55]].map(([a, b]) => `${x + a},${y + b}`).join(" ");
+  return CORNERS.map(([a, b]) => `${x + a},${y + b}`).join(" ");
 };
 function hexAt(x: number, y: number): Hex {
   const c = Math.round((x - 96) / 110);
@@ -43,6 +68,7 @@ function hexAt(x: number, y: number): Hex {
 type Props = { map: "om" | MapId; pieces: Piece[]; marks: Mark[]; selected: Hex | null; focus: Hex | null; onHex: (hex: Hex) => void };
 
 export function Board({ map, pieces, marks, selected, focus, onHex }: Props) {
+  const grid = GRID(map);
   const size = SIZE[map === "om" ? "om" : "tm"];
   const frame = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.4);
@@ -150,6 +176,8 @@ export function Board({ map, pieces, marks, selected, focus, onHex }: Props) {
           >
             <img className="map-image" src={`art/${map}.webp`} alt={map === "om" ? "Map of the country round Wilson's Creek" : "Tactical map"} {...size} draggable={false} />
             <svg className="overlay" viewBox={`0 0 ${size.width} ${size.height}`} {...size}>
+              <path className="hex-grid" d={grid.lines} />
+              {grid.numbers.map((n) => <text key={n.text} className="hex-number" x={n.x} y={n.y}>{n.text}</text>)}
               {marks.map((m) => <polygon key={m.kind + m.hex} className={`hex-mark ${m.kind}`} data-hex={m.hex} points={corners(m.hex)} />)}
               {selected && <polygon className="hex-mark selected" points={corners(selected)} />}
             </svg>

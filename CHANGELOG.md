@@ -4,6 +4,8 @@ What changed in the game, newest first.
 
 ## Unreleased
 
+- The hexes are drawn on every map, the operational map and the four battlefields. The printed pictures have none. The operational map
+  shows its hex numbers, so the book's 1605 (Bloody Hill) can be found.
 - A new look, made to match the map: every company, officer and brigade marker is redrawn on the map's own paper with the soldiers of
   the printed counters, a large number and a strip in the brigade's color. An officer on the battlefield is a round seal with the
   command rating, hollow once wounded, so the company under it can be read. The page is parchment and brown ink.
